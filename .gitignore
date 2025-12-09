@@ -1,0 +1,14 @@
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# .NET build
+bin/
+obj/
+
+# Otros
+*.user
+*.suo
+*.cache
+*.log
