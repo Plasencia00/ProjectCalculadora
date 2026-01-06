@@ -9,22 +9,22 @@ pipeline {
         }
         stage('Restore') {
             steps {
-                sh 'dotnet restore projectCalculo.sln'
+                bat 'dotnet restore projectCalculo.sln'
             }
         }
         stage('Build') {
             steps {
-                sh 'dotnet build projectCalculo.sln --configuration Release --no-build'
+                bat 'dotnet build projectCalculo.sln --configuration Release'
             }
         }
         stage('Test') {
             steps {
-                sh 'dotnet test calculadoraApp.Tests/calculadoraApp.Tests.csproj --configuration Release'
+                bat 'dotnet test calculadoraApp.Tests\\calculadoraApp.Tests.csproj --configuration Release'
             }
         }
         stage('Publish') {
             steps {
-                sh 'dotnet publish calculadoraApp/calculadoraApp.csproj -c Release -o ./publish'
+                bat 'dotnet publish calculadoraApp\\calculadoraApp.csproj -c Release -o publish'
             }
         }
     }
